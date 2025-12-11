@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>FatiTech</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1 { color: #2c3e50; }
+    .form-section { margin-bottom: 12px; }
+    .result, .rec { border: 1px solid #ccc; padding: 10px; margin: 6px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+    button { padding: 6px 12px; margin-right: 8px; }
+  </style>
+</head>
+<body>
+  <h1>  FatiTech</h1>
+
+  <form method="POST" action="/">
+    <div class="form-section">
+      <label for="precio_rango">Rango de precio:</label>
+      <select name="precio_rango" id="precio_rango">
+        {% for r in rangos_precio %}
+          <option value="{{ r.label }}" {% if r.label == rango.label %}selected{% endif %}>{{ r.label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-section">
+      <label for="camara_min">Cámara mínima (MP):</label>
+      <select name="camara_min" id="camara_min">
+        {% for c in opciones_camara %}
+          <option value="{{ c }}" {% if c == camara_sel %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-section">
+      <label for="so_sel">Sistema operativo:</label>
+      <select name="so_sel" id="so_sel">
+        {% for so in opciones_so %}
+          <option value="{{ so }}" {% if so == so_sel %}selected{% endif %}>{{ so }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button type="submit">Buscar</button>
+  </form>
+
+  <h2>Resultados</h2>
+  <div class="grid">
+    {% if resultados and resultados|length > 0 %}
+      {% for r in resultados %}
+        <div class="result">
+          <strong>{{ r.modelo }}</strong><br>
+          Precio: {{ r.price_mx }} MXN<br>
+          Cámara: {{ r.main_camera_mp }} MP<br>
+          SO: {{ r.os_clean }}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No se encontraron resultados con esos filtros.</p>
+    {% endif %}
+  </div>
+
+  <h2>Recomendaciones del sistema</h2>
+  {% if recomendaciones and recomendaciones|length > 0 %}
+    {% for rec in recomendaciones %}
+      <div class="rec">
+        <strong>{{ rec[0] }}</strong><br>
+        Precio: {{ rec[1] }} MXN<br>
+        Cámara: {{ rec[2] }} MP<br>
+        SO: {{ rec[3] }}<br>
+        Prob. gusto estimada: {{ (rec[4]*100)|round(1) }}%
+        <form action="/feedback" method="POST" style="margin-top:8px;">
+          <input type="hidden" name="precio_min" value="{{ rango.min }}">
+          <input type="hidden" name="precio_max" value="{{ rango.max }}">
+          <input type="hidden" name="camara_min" value="{{ camara_sel }}">
+          <input type="hidden" name="so" value="{{ so_sel }}">
+          <input type="hidden" name="modelo_elegido" value="{{ rec[0] }}">
+          <button type="submit" name="gusto" value="si"> Me gustó</button>
+          <button type="submit" name="gusto" value="no"> No me gustó</button>
+        </form>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No hay recomendaciones disponibles.</p>
+  {% endif %}
+</body>
+</html>

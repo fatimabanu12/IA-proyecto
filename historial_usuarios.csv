@@ -1,0 +1,17 @@
+precio_min,precio_max,camara_min,os,modelo_elegido,gusto
+6000,8000,12,android,Xiaomi Redmi Note 12 Pro Plus,si
+15000,20000,50,ios,Apple iPhone 14,si
+8000,12000,24,android,Samsung Galaxy A54,si
+12000,18000,48,ios,Apple iPhone 13,no
+18000,30000,64,android,Samsung Galaxy S23 Ultra 5G,si
+2000,5000,24,cualquiera,Samsung Galaxy A14 5G,si
+5000,8000,24,cualquiera,Xiaomi Redmi Note 12 Pro Plus,si
+18000,30000,8,android,Samsung Galaxy S23 Ultra 5G,si
+18000,30000,108,cualquiera,Samsung Galaxy S23 Ultra 5G,no
+5000,8000,24,android,Xiaomi Redmi Note 12 Pro Plus,si
+5000,8000,48,cualquiera,Xiaomi Redmi Note 12 Pro Plus,si
+18000,30000,64,cualquiera,Samsung Galaxy S23 Ultra 5G,si
+2000,5000,8,cualquiera,OnePlus Nord CE 2 Lite 5G,no
+2000,5000,8,android,Motorola Moto G62 5G,si
+18000,30000,48,android,Samsung Galaxy S23 Ultra 5G,no
+12000,18000,12,cualquiera,OnePlus 11 Pro,no
